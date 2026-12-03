@@ -1,0 +1,109 @@
+{
+ "updated": "2026-12-03",
+ "items": [
+  {
+   "file": "s2_yk_12_01.pdf",
+   "series": "yk",
+   "month": 12,
+   "no": 1,
+   "title": "① 「九九」という名前のひみつ",
+   "pages": 1
+  },
+  {
+   "file": "s2_yk_12_02.pdf",
+   "series": "yk",
+   "month": 12,
+   "no": 2,
+   "title": "② 時計と5のだん",
+   "pages": 1
+  },
+  {
+   "file": "s2_yk_12_03.pdf",
+   "series": "yk",
+   "month": 12,
+   "no": 3,
+   "title": "③ のりもののタイヤ",
+   "pages": 1
+  },
+  {
+   "file": "s2_yk_12_04.pdf",
+   "series": "yk",
+   "month": 12,
+   "no": 4,
+   "title": "④ こん虫の足",
+   "pages": 1
+  },
+  {
+   "file": "s2_yk_12_05.pdf",
+   "series": "yk",
+   "month": 12,
+   "no": 5,
+   "title": "⑤ クモはこん虫？",
+   "pages": 1
+  },
+  {
+   "file": "s2_yk_12_06.pdf",
+   "series": "yk",
+   "month": 12,
+   "no": 6,
+   "title": "⑥ タコのふしぎ",
+   "pages": 1
+  },
+  {
+   "file": "s2_yk_12_07.pdf",
+   "series": "yk",
+   "month": 12,
+   "no": 7,
+   "title": "⑦ 1週間と7のだん",
+   "pages": 1
+  },
+  {
+   "file": "s2_yk_12_08.pdf",
+   "series": "yk",
+   "month": 12,
+   "no": 8,
+   "title": "⑧ ナナホシテントウ",
+   "pages": 1
+  },
+  {
+   "file": "s2_yk_12_09.pdf",
+   "series": "yk",
+   "month": 12,
+   "no": 9,
+   "title": "⑨ 9のだんのふしぎ",
+   "pages": 1
+  },
+  {
+   "file": "s2_yk_12_10.pdf",
+   "series": "yk",
+   "month": 12,
+   "no": 10,
+   "title": "⑩ サイコロのひみつ",
+   "pages": 1
+  },
+  {
+   "file": "s2_yk_12_11.pdf",
+   "series": "yk",
+   "month": 12,
+   "no": 11,
+   "title": "⑪ ハチのすと六角形",
+   "pages": 1
+  },
+  {
+   "file": "s2_yk_12_12.pdf",
+   "series": "yk",
+   "month": 12,
+   "no": 12,
+   "title": "⑫ 九九のきまり",
+   "pages": 1
+  },
+  {
+   "file": "s2_yk_12_ans.pdf",
+   "series": "yk",
+   "month": 12,
+   "title": "12月のこたえ",
+   "pages": 1,
+   "ans": true
+  }
+ ]
+}
