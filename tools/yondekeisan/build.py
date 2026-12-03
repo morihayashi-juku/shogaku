@@ -21,8 +21,9 @@ GRADES = {"s1": "小1", "s2": "小2", "s3": "小3", "s4": "小4", "s5": "小5", 
 # 学年ごとに習う漢字（学習指導要領の配当表）。その学年より前の漢字は、ふりがななしで使ってよい
 K1 = "一右雨円王音下火花貝学気九休玉金空月犬見五口校左三山子四糸字耳七車手十出女小上森人水正生青夕石赤千川先早草足村大男竹中虫町天田土二日入年白八百文木本名目立力林六"
 K2 = ("引羽雲園遠何科夏家歌画回会海絵外角楽活間丸岩顔汽記帰弓牛魚京強教近兄形計元言原戸古午後語工公広交光考行高黄合谷国黒今才細作算止市矢姉思紙寺自時室社弱首秋週春書少場色食心新親図数西声星晴切雪船線前組走多太体台地池知茶昼長鳥朝直通弟店点電刀冬当東答頭同道読内南肉馬売買麦半番父風分聞米歩母方北毎妹万明鳴毛門夜野友用曜来里理話")
-# 小3以上を作るときは K3… を足して、ALLOWED に入れる
-ALLOWED = {"s1": "", "s2": K1}
+K3 = ("悪安暗医委意育員院飲運泳駅央横屋温化荷界開階寒感漢館岸起期客究急級宮球去橋業曲局銀区苦具君係軽血決研県庫湖向幸港号根祭皿仕死使始指歯詩次事持式実写者主守取酒受州拾終習集住重宿所暑助昭消商章勝乗植申身神真深進世整昔全相送想息速族他打対待代第題炭短談着注柱丁帳調追定庭笛鉄転都度投豆島湯登等動童農波配倍箱畑発反坂板皮悲美鼻筆氷表秒病品負部服福物平返勉放味命面問役薬由油有遊予羊洋葉陽様落流旅両緑礼列練路和")
+# 小5以上を作るときは K4… を足して、ALLOWED に入れる
+ALLOWED = {"s1": "", "s2": K1, "s3": K1 + K2, "s4": K1 + K2 + K3}
 
 
 def ruby(s, keep=True):
@@ -42,6 +43,20 @@ def load(gid, month):
     return m
 
 
+def calc_ok(shiki, ans):
+    """しき（「3×4＝12」「45÷6＝7あまり3」「32.6＋24.8＝57.4」）を検算する。ans は数か、あまりのときは文字列"""
+    from decimal import Decimal
+    expr, rhs = shiki.split("＝")
+    py = expr.replace("＋", "+").replace("－", "-").replace("×", "*").replace("÷", "/").replace("（", "(").replace("）", ")")
+    py = re.sub(r"\d+(?:\.\d+)?", lambda mm: f"Decimal('{mm.group()}')", py)
+    if "あまり" in rhs:
+        a, b = expr.split("÷"); qq, r = rhs.split("あまり")
+        a, b, qq, r = int(a), int(b), int(qq), int(r)
+        return a // b == qq and a % b == r and 0 <= r < b
+    v = eval(py)
+    return v == Decimal(rhs) == Decimal(str(ans))
+
+
 def check(gid, m):
     errs = []
     if gid not in ALLOWED:
@@ -57,11 +72,8 @@ def check(gid, m):
                 errs.append(f"{i}枚目：クイズの正解の番号がおかしい")
         for q in sh["qs"]:
             texts += [x for x in q[1:] if isinstance(x, str)]
-            if q[0] == "calc":
-                expr, rhs = q[2].split("＝")
-                v = eval(expr.replace("＋", "+").replace("－", "-").replace("×", "*").replace("÷", "/"))
-                if not (v == int(rhs) == q[3]):
-                    errs.append(f"{i}枚目：{q[2]} とこたえ {q[3]} が合わない")
+            if q[0] == "calc" and not calc_ok(q[2], q[3]):
+                errs.append(f"{i}枚目：{q[2]} とこたえ {q[3]} が合わない")
         for t in texts:
             bad = [c for c in kan.findall(re.sub(r"\{[^}]*\}", "", t)) if c not in ok]
             if bad:
@@ -110,25 +122,28 @@ body { margin: 0; font-family: 'Klee One', 'Noto Sans CJK JP', sans-serif; font-
 def sheet_html(gid, m, i, sh):
     s1 = gid == "s1"
     L = lambda a, b: a if s1 else b
+    hi = gid not in ("s1", "s2")            # 小3以上：前・読・時間などはふりがななし
+    R = lambda k, y: k if hi else f"<ruby>{k}<rt>{y}</rt></ruby>"
     month = L(f"{m.MONTH}がつ", f"{m.MONTH}月")
-    fs, lh, qfs = L("6.3mm", "5.6mm"), L("2.0", "2.15"), L("5.4mm", "5mm")
-    boxh = L("18mm", "17mm")
+    # 本文の字・行間・問題の字・こたえ欄の高さ（学年が上がるほど文章が長いので少しずつ小さく）
+    fs, lh, qfs, boxh = {"s1": ("6.3mm", "2.0", "5.4mm", "18mm"), "s2": ("5.6mm", "2.15", "5mm", "17mm"),
+                         "s3": ("5.1mm", "2.1", "4.7mm", "15mm")}.get(gid, ("4.8mm", "2.05", "4.5mm", "14mm"))
     wrap = "word-break: keep-all; overflow-wrap: anywhere;" if s1 else ""
     p = [f'<div class="page" style="{wrap}"><div class="head"><div>',
          f'<div class="series">よんで けいさん　{m.GRADE}　{month}「{ruby(m.THEME)}」　{CIRC[i]}</div>',
          f'<div class="title">{ruby(sh["title"])}</div></div>',
-         f'<div class="name">{L("なまえ", "名<ruby>前<rt>まえ</rt></ruby>")}<div class="box"></div></div></div>']
+         f'<div class="name">{L("なまえ", "名" + R("前", "まえ"))}<div class="box"></div></div></div>']
     if sh["quiz"]:
         q, chs, _ = sh["quiz"]
-        lab = L("まえの クイズ", "<ruby>前<rt>まえ</rt></ruby>のクイズ")
-        hint = L("（ただしい ほうに ○）", "（<ruby>正<rt>ただ</rt></ruby>しいほうに○）")
+        lab = L("まえの クイズ", R("前", "まえ") + "のクイズ")
+        hint = L("（ただしい ほうに ○）", "（正しいほうに○）")
         p.append(f'<div class="quiz"><span class="lab">{lab}</span><span class="q">{ruby(q)}<span class="hint">{hint}</span></span>'
                  f'<span class="choices">{"".join(f"<span class=ch>{ruby(c)}</span>" for c in chs)}</span></div>')
     else:
         msg = L("きょうから スタート！ さいごまで よんでから、もんだいを とこう。",
-                "きょうからスタート！　さいごまで<ruby>読<rt>よ</rt></ruby>んでから、もんだいをとこう。")
+                "きょうからスタート！　さいごまで" + R("読", "よ") + "んでから、" + ("問題をとこう。" if hi else "もんだいをとこう。"))
         p.append(f'<div class="quiz"><span class="lab">はじめに</span><span class="q">{msg}</span></div>')
-    lab = L("よんで みよう", "<ruby>読<rt>よ</rt></ruby>んでみよう")
+    lab = L("よんで みよう", R("読", "よ") + "んでみよう")
     p.append(f'<div class="story" style="font-size:{fs}; line-height:{lh}"><span class="lab">{lab}</span><p>{ruby(sh["story"])}</p></div>')
     p.append(f'<div class="qs" style="font-size:{qfs}">')
     for j, q in enumerate(sh["qs"]):
@@ -140,7 +155,7 @@ def sheet_html(gid, m, i, sh):
                      f'<div class="box" style="height:{boxh}; flex:1"><span class="bl">こたえ</span><span class="unit">{ruby(q[4])}</span></div>')
         p.append('</div></div></div>')
     p.append('</div>')
-    t = L("かかった じかん（　　　）ふん", "かかった<ruby>時<rt>じ</rt></ruby><ruby>間<rt>かん</rt></ruby>（　　　）<ruby>分<rt>ふん</rt></ruby>")
+    t = L("かかった じかん（　　　）ふん", "かかった" + R("時", "じ") + R("間", "かん") + "（　　　）" + R("分", "ふん"))
     p.append(f'<div class="foot"><div>{t}</div><div class="rate">どうだった？<span>かんたん</span><span>ちょうど いい</span><span>むずかしい</span></div></div></div>')
     return "".join(p)
 
@@ -167,7 +182,7 @@ def answers_html(m):
             if q[0] == "text":
                 cells.append(f'<span class="red">{ruby(q[2], keep=False)}</span>')
             else:
-                cells.append(f'<span style="white-space:nowrap">{ruby(q[2], keep=False)}</span><br><span class="red">{q[3]}{ruby(q[4], keep=False)}</span>')
+                cells.append(f'<span style="white-space:nowrap">{ruby(q[2], keep=False)}</span><br><span class="red">{ruby(str(q[3]), keep=False)}{ruby(q[4], keep=False)}</span>')
         rows.append(f'<tr><td class="n">{CIRC[i]}</td><td>{ruby(sh["title"], keep=False)}</td><td class="red">{quiz}</td>'
                     + "".join(f"<td>{c}</td>" for c in cells) + "</tr>")
     return (f'<html><head><meta charset="utf-8"><style>{ANS_CSS}</style></head><body>'

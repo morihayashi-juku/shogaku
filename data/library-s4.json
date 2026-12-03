@@ -1,0 +1,109 @@
+{
+ "updated": "2026-12-03",
+ "items": [
+  {
+   "file": "s4_yk_12_01.pdf",
+   "series": "yk",
+   "month": 12,
+   "no": 1,
+   "title": "① 地震が多い国、日本",
+   "pages": 1
+  },
+  {
+   "file": "s4_yk_12_02.pdf",
+   "series": "yk",
+   "month": 12,
+   "no": 2,
+   "title": "② 震度とマグニチュード",
+   "pages": 1
+  },
+  {
+   "file": "s4_yk_12_03.pdf",
+   "series": "yk",
+   "month": 12,
+   "no": 3,
+   "title": "③ 津波",
+   "pages": 1
+  },
+  {
+   "file": "s4_yk_12_04.pdf",
+   "series": "yk",
+   "month": 12,
+   "no": 4,
+   "title": "④ 宮崎の海と南海トラフ",
+   "pages": 1
+  },
+  {
+   "file": "s4_yk_12_05.pdf",
+   "series": "yk",
+   "month": 12,
+   "no": 5,
+   "title": "⑤ 台風",
+   "pages": 1
+  },
+  {
+   "file": "s4_yk_12_06.pdf",
+   "series": "yk",
+   "month": 12,
+   "no": 6,
+   "title": "⑥ 大雨",
+   "pages": 1
+  },
+  {
+   "file": "s4_yk_12_07.pdf",
+   "series": "yk",
+   "month": 12,
+   "no": 7,
+   "title": "⑦ ハザードマップ",
+   "pages": 1
+  },
+  {
+   "file": "s4_yk_12_08.pdf",
+   "series": "yk",
+   "month": 12,
+   "no": 8,
+   "title": "⑧ そなえの水と食べ物",
+   "pages": 1
+  },
+  {
+   "file": "s4_yk_12_09.pdf",
+   "series": "yk",
+   "month": 12,
+   "no": 9,
+   "title": "⑨ ひなんの合図",
+   "pages": 1
+  },
+  {
+   "file": "s4_yk_12_10.pdf",
+   "series": "yk",
+   "month": 12,
+   "no": 10,
+   "title": "⑩ たすけ合う力",
+   "pages": 1
+  },
+  {
+   "file": "s4_yk_12_11.pdf",
+   "series": "yk",
+   "month": 12,
+   "no": 11,
+   "title": "⑪ 防災の日",
+   "pages": 1
+  },
+  {
+   "file": "s4_yk_12_12.pdf",
+   "series": "yk",
+   "month": 12,
+   "no": 12,
+   "title": "⑫ 地震が起きたら",
+   "pages": 1
+  },
+  {
+   "file": "s4_yk_12_ans.pdf",
+   "series": "yk",
+   "month": 12,
+   "title": "12月のこたえ",
+   "pages": 1,
+   "ans": true
+  }
+ ]
+}
