@@ -32,7 +32,18 @@ def ruby(s, keep=True):
 
 
 def plain(s):
+    s = re.sub(r"\[\[(.+?):(\d+)\]\]", r"\1", s)
     return re.sub(r"\{([^|}]+)\|[^}]*\}", r"\1", s)
+
+
+def story_html(s):
+    """本文：ふりがな＋傍線。[[これ:1]] → 「これ」に傍線と①。改行で段落を分ける"""
+    paras = []
+    for para in s.split("\n"):
+        h = ruby(para)
+        h = re.sub(r"\[\[(.+?):(\d+)\]\]", lambda mm: f'<span class="bs">{mm.group(1)}</span><span class="bn">{CIRC[int(mm.group(2)) - 1]}</span>', h)
+        paras.append(f"<p>{h}</p>")
+    return "".join(paras)
 
 
 def load(gid, month):
@@ -74,6 +85,10 @@ def check(gid, m):
             texts += [x for x in q[1:] if isinstance(x, str)]
             if q[0] == "calc" and not calc_ok(q[2], q[3]):
                 errs.append(f"{i}枚目：{q[2]} とこたえ {q[3]} が合わない")
+        marks = {int(n) for n in re.findall(r"\[\[.+?:(\d+)\]\]", sh["story"])}
+        asked = {CIRC.index(c) + 1 for q in sh["qs"] for c in re.findall(r"線(?:\|[^}]*\})?([①-⑳])", q[1])}
+        if asked - marks:
+            errs.append(f"{i}枚目：問題の線{''.join(CIRC[n - 1] for n in sorted(asked - marks))}が本文にない（[[ことば:番号]] を本文に入れる）")
         for t in texts:
             bad = [c for c in kan.findall(re.sub(r"\{[^}]*\}", "", t)) if c not in ok]
             if bad:
@@ -103,7 +118,10 @@ body { margin: 0; font-family: 'Klee One', 'Noto Sans CJK JP', sans-serif; font-
 .quiz rt, .qtext rt, .story rt { font-size: 2.3mm; }
 .story { margin-top: 5mm; border: .5mm solid #2f6f8f; border-radius: 3mm; padding: 4mm 5mm 3.5mm; position: relative; }
 .story .lab { position: absolute; top: -3mm; left: 5mm; background: #fff; padding: 0 2mm; font-family: 'Noto Sans CJK JP'; font-weight: 700; font-size: 3.3mm; color: #2f6f8f; }
-.story p { margin: 0; }
+.story p { margin: 0; text-indent: 1em; }
+.story p + p { margin-top: .35em; }
+.bs { text-decoration: underline; text-decoration-thickness: .35mm; text-underline-offset: .3em; }
+.bn { font-family: 'Noto Sans CJK JP'; font-weight: 700; font-size: .72em; margin-left: .08em; }
 .qs { margin-top: 5mm; display: flex; flex-direction: column; justify-content: space-evenly; flex: 1; }
 .qrow { display: flex; gap: 2.5mm; }
 .num { flex: 0 0 auto; width: 8mm; height: 8mm; border-radius: 50%%; background: #2f6f8f; color: #fff; font-family: 'Noto Sans CJK JP'; font-weight: 700; font-size: 4mm; display: flex; align-items: center; justify-content: center; margin-top: .5mm; }
@@ -144,7 +162,7 @@ def sheet_html(gid, m, i, sh):
                 "きょうからスタート！　さいごまで" + R("読", "よ") + "んでから、" + ("問題をとこう。" if hi else "もんだいをとこう。"))
         p.append(f'<div class="quiz"><span class="lab">はじめに</span><span class="q">{msg}</span></div>')
     lab = L("よんで みよう", R("読", "よ") + "んでみよう")
-    p.append(f'<div class="story" style="font-size:{fs}; line-height:{lh}"><span class="lab">{lab}</span><p>{ruby(sh["story"])}</p></div>')
+    p.append(f'<div class="story" style="font-size:{fs}; line-height:{lh}"><span class="lab">{lab}</span>{story_html(sh["story"])}</div>')
     p.append(f'<div class="qs" style="font-size:{qfs}">')
     for j, q in enumerate(sh["qs"]):
         p.append(f'<div class="qrow"><div class="num">{j + 1}</div><div class="qbody"><div class="qtext">{ruby(q[1])}</div><div class="ans">')
@@ -162,10 +180,10 @@ def sheet_html(gid, m, i, sh):
 
 ANS_CSS = """
 @page { size: A4; margin: 12mm; }
-body { font-family: 'Noto Sans CJK JP', sans-serif; font-size: 3.1mm; color: #222; }
+body { font-family: 'Noto Sans CJK JP', sans-serif; font-size: 2.9mm; color: #222; }
 h1 { font-size: 5.5mm; margin: 0 0 3mm; color: #2f6f8f; }
 table { width: 100%; border-collapse: collapse; }
-th, td { border: .3mm solid #999; padding: 1.2mm 1.8mm; vertical-align: top; text-align: left; }
+th, td { border: .3mm solid #999; padding: 1mm 1.6mm; vertical-align: top; text-align: left; }
 th { background: #e8f1f5; font-size: 3.2mm; }
 td.n { text-align: center; font-weight: 700; }
 .red { color: #c62828; font-weight: 700; }
@@ -187,7 +205,7 @@ def answers_html(m):
                     + "".join(f"<td>{c}</td>" for c in cells) + "</tr>")
     return (f'<html><head><meta charset="utf-8"><style>{ANS_CSS}</style></head><body>'
             f'<h1>よんで けいさん　{m.GRADE}　{m.MONTH}月「{ruby(m.THEME, keep=False)}」　こたえ</h1>'
-            '<table><colgroup><col style="width:8mm"><col style="width:38mm"><col style="width:30mm"><col><col style="width:26mm"><col style="width:26mm"></colgroup>'
+            '<table><colgroup><col style="width:7mm"><col style="width:30mm"><col style="width:27mm"><col><col style="width:30mm"><col style="width:26mm"></colgroup>'
             '<tr><th></th><th>テーマ</th><th>前のクイズ</th><th>1</th><th>2</th><th>3</th></tr>' + "".join(rows) + '</table>'
             '<p class="note">1の書きぬき問題は、意味が合っていれば正解にしてください。</p></body></html>')
 
