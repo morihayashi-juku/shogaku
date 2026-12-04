@@ -104,6 +104,110 @@
    "title": "12月のこたえ",
    "pages": 1,
    "ans": true
+  },
+  {
+   "file": "s3_kc_12_01.pdf",
+   "series": "kc",
+   "month": 12,
+   "no": 1,
+   "title": "① ならび方を考えよう ①",
+   "pages": 1
+  },
+  {
+   "file": "s3_kc_12_02.pdf",
+   "series": "kc",
+   "month": 12,
+   "no": 2,
+   "title": "② ならび方を考えよう ②",
+   "pages": 1
+  },
+  {
+   "file": "s3_kc_12_03.pdf",
+   "series": "kc",
+   "month": 12,
+   "no": 3,
+   "title": "③ 虫食い算 ①",
+   "pages": 1
+  },
+  {
+   "file": "s3_kc_12_04.pdf",
+   "series": "kc",
+   "month": 12,
+   "no": 4,
+   "title": "④ 虫食い算 ②",
+   "pages": 1
+  },
+  {
+   "file": "s3_kc_12_05.pdf",
+   "series": "kc",
+   "month": 12,
+   "no": 5,
+   "title": "⑤ 表を使って考えよう ①",
+   "pages": 1
+  },
+  {
+   "file": "s3_kc_12_06.pdf",
+   "series": "kc",
+   "month": 12,
+   "no": 6,
+   "title": "⑥ 表を使って考えよう ②",
+   "pages": 1
+  },
+  {
+   "file": "s3_kc_12_07.pdf",
+   "series": "kc",
+   "month": 12,
+   "no": 7,
+   "title": "⑦ きまりを見つけよう ①",
+   "pages": 1
+  },
+  {
+   "file": "s3_kc_12_08.pdf",
+   "series": "kc",
+   "month": 12,
+   "no": 8,
+   "title": "⑧ きまりを見つけよう ②",
+   "pages": 1
+  },
+  {
+   "file": "s3_kc_12_09.pdf",
+   "series": "kc",
+   "month": 12,
+   "no": 9,
+   "title": "⑨ 間の数を考えよう ①",
+   "pages": 1
+  },
+  {
+   "file": "s3_kc_12_10.pdf",
+   "series": "kc",
+   "month": 12,
+   "no": 10,
+   "title": "⑩ 間の数を考えよう ②",
+   "pages": 1
+  },
+  {
+   "file": "s3_kc_12_11.pdf",
+   "series": "kc",
+   "month": 12,
+   "no": 11,
+   "title": "⑪ もれなく数えよう ①",
+   "pages": 1
+  },
+  {
+   "file": "s3_kc_12_12.pdf",
+   "series": "kc",
+   "month": 12,
+   "no": 12,
+   "title": "⑫ もれなく数えよう ②",
+   "pages": 1
+  },
+  {
+   "file": "s3_kc_12_ans.pdf",
+   "series": "kc",
+   "month": 12,
+   "title": "12月のこたえと考え方",
+   "pages": 3,
+   "ans": true
   }
  ]
 }
